@@ -16,13 +16,14 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if !services.ValidateUser(req.Userid, req.Password) {
+	token, err := services.Login(req.Userid, req.Password)
+	if err != nil {
 		http.Error(w, "Invalid credentials", http.StatusUnauthorized)
 		return
 	}
 
 	resp := models.LoginResponse{
-		Token: "dummy-jwt-token",
+		Token: token,
 	}
 
 	w.Header().Set("Content-Type", "application/json")
